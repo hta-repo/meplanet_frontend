@@ -1,0 +1,49 @@
+.navbar-floating .vx-navbar-wrapper {
+  padding: 1rem 2.2rem;
+}
+.navbar-floating .router-content {
+  margin-top: 5rem;
+}
+.router-view {
+  padding: 2.2rem 2.2rem 0rem 2.2rem;
+}
+.userBackGround{
+  border-radius: 8px;
+  box-shadow: 2px 5px 6px #0000004A;
+  border-radius: 8px;
+  opacity: 1;
+}
+.small_box{
+  height: 16vh;
+}
+.stat{
+  color:white !important;
+  font-size: 16px;
+  /* font-size: small; */
+  font-weight: 400;
+}
+.currentsJobs{
+  padding: 4px 0px 4px 8px;
+  color: #000;
+}
+.currentsJobs p{
+  font-weight: bold;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  margin-bottom: 7px !important;
+}
+.time{
+  color: #8B94A9;
+  font-size: 10px;
+  font-weight: bold;
+}
+.services_colors{
+  height: 10px;
+  width: 10px;
+  background-color: #000;
+  border-radius: 50%;
+  float: left;
+  margin: 4px;
+}

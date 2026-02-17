@@ -1,0 +1,35 @@
+const CONFIG = {
+    BASE_URL: 'https://mepfortechnicians.com/meplanet/',
+    booking_statuses: [
+      {id: "1" , label : "Pending"},
+      {id: "2" , label : "Processing"},
+      {id: "3" , label : "Completed"},
+      {id: "4" , label : "Cancelled"},
+    ],
+    statuses:[
+      {id: "1" , label : "Active"},
+      {id: "0" , label : "In-Active"}
+    ],
+    block_statuses:[
+      {id: "1" , label : "Block"},
+      {id: "0" , label : "Un-Block"}
+    ],
+    delete_statuses:[
+      {id: "1" , label : "Delete"},
+      {id: "0" , label : "Restore"}
+    ],
+    cancelled_statuses:[
+      {id: "1" , label : "Cancelled"},
+      {id: "0" , label : "Active"}
+    ],
+    permission_list:[
+      {id:'enable' , label : "Enable"},
+      {id:'view'   , label : "View"},
+      {id:'create' , label : "Create"},
+      {id:'edit'   , label : "Edit"},
+      {id:'delete' , label : "Delete"},
+      {id:'export' , label : "Export"},
+    ]
+  }
+  
+  export default CONFIG;

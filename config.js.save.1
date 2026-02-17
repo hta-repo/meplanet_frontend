@@ -1,0 +1,46 @@
+const CONFIG = {
+    BASE_URL: 'http://localhost/meplanet_backend/public',
+   
+    
+    booking_statuses: [
+      {id: "1" , label : "Pending"},
+      {id: "2" , label : "Processing"},
+      {id: "3" , label : "Completed"},
+      {id: "4" , label : "Cancelled"},
+      {id: "5" , label : "Partial Completed"},
+      {id: "6" , label : "Carried Forward"},
+      {id: "7" , label : "Resolved"},
+    ],
+    statuses:[
+      {id: "1" , label : "Active"},
+      {id: "0" , label : "In-Active"}
+    ],
+    block_statuses:[
+      {id: "1" , label : "Block"},
+      {id: "0" , label : "Un-Block"}
+    ],
+    delete_statuses:[
+      {id: "1" , label : "Delete"},
+      {id: "0" , label : "Restore"}
+    ],
+    cancelled_statuses:[
+      {id: "1" , label : "Cancelled"},
+      {id: "0" , label : "Active"}
+    ],
+    permission_list:[
+      {id:'enable' , label : "Enable"},
+      {id:'view'   , label : "View"},
+      {id:'create' , label : "Create"},
+      {id:'edit'   , label : "Edit"},
+      {id:'delete' , label : "Delete"},
+      {id:'export' , label : "Export"},
+    ]
+  }
+  export let configs = {
+    $IMG_BASE_URL:',
+    timeoutDuration: 1000,
+    someOtherProps: 'abc'
+  };
+  
+  export default CONFIG ;
+  

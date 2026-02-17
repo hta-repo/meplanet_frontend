@@ -1,0 +1,3566 @@
+{
+	"info": {
+		"_postman_id": "94c3d7ce-0186-4d71-a4c0-60ec3695dfb9",
+		"name": "arar-saeed Copy",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Sign Up",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "user_name",
+									"value": "yasirbilal",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "03334561910",
+									"type": "text"
+								},
+								{
+									"key": "email_id",
+									"value": "saeed1@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "lahore",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "23 A Devbatch lahore, pakistan",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "pakistan",
+									"type": "text"
+								},
+								{
+									"key": "confirm_password",
+									"value": "pakistan",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "pakistan",
+									"type": "text"
+								},
+								{
+									"key": "is_active",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "role_id",
+									"value": "2",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/signup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJmYTRmODNmYWE5NThmZTU4ZGVmM2IyODU0YmM4MGJiNjNiYjFmMGFjZTkyZWQ4NzYyNTRiNmYwMWI0MzUwNzIwNDliN2RmNmQ0ZTM4Yjk4OSIsImlhdCI6MTYzNDkxMDQ5OCwibmJmIjoxNjM0OTEwNDk4LCJleHAiOjE2NjY0NDY0OTgsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.kfewNUDa4PF6D03N1MhPYkGMEPuwnQk6MIqwb8lnjfhSynoepLEXKYGYjgYPOBSDcUlZvPKw7dmBcJ2j1M46RQ",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/login_user?phone=03340452329&password=admin&is_admin=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"login_user"
+							],
+							"query": [
+								{
+									"key": "phone",
+									"value": "03340452329"
+								},
+								{
+									"key": "password",
+									"value": "admin"
+								},
+								{
+									"key": "role_id",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "is_admin",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "oauth/token",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"//console.log(jsonData);",
+									"//console.log(jsonData.access_token);",
+									"pm.collectionVariables.set(\"token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "username",
+									"value": "yasir.bilal@inno8.nettt32qa",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "pakistan",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "94b18ead-8a16-4ae4-855e-34873a71acc3",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "F65WY13laSQlsPZ1Q6agS32NP2FRJ1Qbam8BPsIY",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/oauth/token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"oauth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/send_otp",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"send_otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Account",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/verify_account",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"verify_account"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send OTP TO Phone Number",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/send_otp_to_phone_number",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"send_otp_to_phone_number"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forget Password By Phone Number",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "03340452329",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/forget_password_by_phone_number",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"forget_password_by_phone_number"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Slider Images",
+			"item": [
+				{
+					"name": "Delete Slider Image",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delete_slider_image",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_slider_image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Slider Image",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_slider_image",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_slider_image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Slider Images",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_slider_image",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_slider_image"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Category",
+			"item": [
+				{
+					"name": "api/create_category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "category_name",
+									"value": "Maintenance",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/devbatch/Videos/electronic.jpg"
+								},
+								{
+									"key": "is_active",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Repairing",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/create_category",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/update_category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "category_name",
+									"value": "yasir",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update_category",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/get_all_categories?is_active=1&is_deleted=0",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_all_categories?is_active=1&is_deleted=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_categories"
+							],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "1"
+								},
+								{
+									"key": "is_deleted",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/get_category_by_id?id=1",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_category_by_id?id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_category_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								},
+								{
+									"key": "is_active",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/search_category_by_filter?category_name=i&is_active=1&is_deleted=0",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/search_category_by_filter?category_name=i&is_active=1&is_deleted=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"search_category_by_filter"
+							],
+							"query": [
+								{
+									"key": "category_name",
+									"value": "i"
+								},
+								{
+									"key": "is_active",
+									"value": "1"
+								},
+								{
+									"key": "is_deleted",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/upload_picture",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "category_image",
+									"type": "file",
+									"src": "/home/devbatch/Pictures/Screenshot from 2021-10-14 18-04-55.png"
+								},
+								{
+									"key": "id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/upload_picture",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"upload_picture"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/set_delete_flag_category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "is_deleted",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/set_delete_flag_category",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"set_delete_flag_category"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sub Category",
+			"item": [
+				{
+					"name": "api/create_sub_category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "cat_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "sub_category_name",
+									"value": "Plumber Service",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "test description",
+									"type": "text"
+								},
+								{
+									"key": "is_active",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "rec_created_by_id",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/create_sub_category",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_sub_category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/update_sub_category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/devbatch/Pictures/Screenshot from 2021-09-22 16-36-28.png"
+								},
+								{
+									"key": "sub_cat_name",
+									"value": "Water Pump Updatedsd",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "updated",
+									"type": "text"
+								},
+								{
+									"key": "sub_category_name",
+									"value": "Water Pump Updatedsd",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update_sub_category",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_sub_category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/get_all_sub_categories?is_active=1&is_deleted=0",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_all_sub_categories?is_active=1&is_deleted=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_sub_categories"
+							],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "1"
+								},
+								{
+									"key": "is_deleted",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/get_sub_category_by_id?id=4",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_sub_category_by_id?id=4",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_sub_category_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/set_delete_sub_cat_flag",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "4",
+									"type": "text"
+								},
+								{
+									"key": "is_deleted",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/set_delete_sub_cat_flag",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"set_delete_sub_cat_flag"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "UoM",
+			"item": [
+				{
+					"name": "Create UOM",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_uom",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_uom"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update UOM",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_uom",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_uom"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change UOM Flag",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/change_uom_flags",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"change_uom_flags"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all UOMs",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_uom",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_uom"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get UOM By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_uom_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_uom_by_id"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Area",
+			"item": [
+				{
+					"name": "Create Area",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "B{{token}}",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Johar Town",
+									"type": "text"
+								},
+								{
+									"key": "charges",
+									"value": "500",
+									"type": "text"
+								},
+								{
+									"key": "is_active",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "is_deleted",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "rec_created_by_id",
+									"value": "12",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/create_area",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"create_area"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Areas",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/get_all_areas?is_deleted=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"get_all_areas"
+							],
+							"query": [
+								{
+									"key": "is_deleted",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Area",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_area",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_area"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Area Flag",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_area_flags",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_area_flags"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Services",
+			"item": [
+				{
+					"name": "Get Service By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/get_service_by_id?id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"get_service_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Service",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_service",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_service"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Service",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_service",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_service"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Service Flag",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_services_flag",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_services_flag"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all Services",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_services",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_services"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Services By Sub Category id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_services_by_subcategory_id?subcategory_id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_services_by_subcategory_id"
+							],
+							"query": [
+								{
+									"key": "subcategory_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Custom Query",
+			"item": [
+				{
+					"name": "Create Query",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Queries By User id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_queries_by_user_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_queries_by_user_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Query By id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_query_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_query_by_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Queries",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_queries",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_queries"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Booking",
+			"item": [
+				{
+					"name": "Create Booking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "category_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "sub_category_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "user_id",
+									"value": "14",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "abc",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "abc",
+									"type": "text"
+								},
+								{
+									"key": "comments",
+									"value": "abc",
+									"type": "text"
+								},
+								{
+									"key": "booking_date",
+									"value": "2021-10-26",
+									"type": "text"
+								},
+								{
+									"key": "booking_time",
+									"value": "2021-10-26 10:56:40",
+									"type": "text"
+								},
+								{
+									"key": "rec_created_by_id",
+									"value": "14",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/create_booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_booking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Booking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "category_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "sub_category_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "user_id",
+									"value": "14",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "abc",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "abc",
+									"type": "text"
+								},
+								{
+									"key": "comments",
+									"value": "abc",
+									"type": "text"
+								},
+								{
+									"key": "booking_date",
+									"value": "2021-10-26",
+									"type": "text"
+								},
+								{
+									"key": "booking_time",
+									"value": "2021-10-26 10:56:40",
+									"type": "text"
+								},
+								{
+									"key": "rec_created_by_id",
+									"value": "14",
+									"type": "text"
+								},
+								{
+									"key": "id",
+									"value": "194",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update_booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_booking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Service Booking",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_service_booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_service_booking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Service Booking By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_service_booking_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_service_booking_by_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Booking",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/get_all_bookings",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"get_all_bookings"
+							],
+							"query": [
+								{
+									"key": "user_id",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Booking By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_booking_by_id?id=90",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_booking_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "90"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Get Booking By Id",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{live_url}}/get_booking_by_id?id=90",
+									"host": [
+										"{{live_url}}"
+									],
+									"path": [
+										"get_booking_by_id"
+									],
+									"query": [
+										{
+											"key": "id",
+											"value": "90"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 27 Dec 2021 10:17:18 GMT"
+								},
+								{
+									"key": "Server",
+									"value": "Apache/2.4.41 (Ubuntu)"
+								},
+								{
+									"key": "Vary",
+									"value": "Authorization"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "60"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "55"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Length",
+									"value": "5224"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5, max=100"
+								},
+								{
+									"key": "Connection",
+									"value": "Keep-Alive"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "    {\n        \"success\": 1,\n        \"message\": \"success\",\n        \"data\": {\n            \"id\": 90,\n            \"category_id\": 1,\n            \"sub_category_id\": \"2,3,4\",\n            \"user_id\": 232,\n            \"location\": \"Devbatch, Lahore\",\n            \"country\": \"pakistan\",\n            \"comments\": \"Just found testing\",\n            \"appliance_quantity\": 3,\n            \"area_id\": 1,\n            \"phone\": \"03310403074\",\n            \"booking_date\": \"2021-12-16 00:00:00\",\n            \"booking_time\": \"2021-12-16 09:00:00\",\n            \"rec_created_by_id\": 14,\n            \"rec_updated_by_id\": 185,\n            \"created_at\": \"2021-12-15T19:01:54.000000Z\",\n            \"updated_at\": \"2021-12-24T17:15:20.000000Z\",\n            \"is_read\": 1,\n            \"subcategorybookings\": [\n                {\n                    \"id\": 304,\n                    \"booking_id\": 90,\n                    \"subcategory_id\": 2,\n                    \"created_at\": \"2021-12-24T17:15:20.000000Z\",\n                    \"updated_at\": \"2021-12-24T17:15:20.000000Z\",\n                    \"subcategory\": {\n                        \"id\": 2,\n                        \"cat_id\": 1,\n                        \"sub_category_name\": \"Circuit Breaker\",\n                        \"image\": \"Ktccvwjcq2f4SgFg3pnSNrVEECluRo4N06HIglWA.png\",\n                        \"description\": \"Circuit Breaker\",\n                        \"is_active\": 1,\n                        \"is_blocked\": 0,\n                        \"is_deleted\": 0,\n                        \"rec_created_by_id\": 48,\n                        \"rec_updated_by_id\": 169,\n                        \"created_at\": \"2021-12-01T11:29:16.000000Z\",\n                        \"updated_at\": \"2021-12-13T13:50:34.000000Z\",\n                        \"category\": {\n                            \"id\": 1,\n                            \"category_name\": \"ELECTRICAL SERVICES\",\n                            \"image\": \"lpxo2zBg3vYBBgUljxvgSUoHTLeroJRALIlD9bRm.png\",\n                            \"description\": \"ELECTRICAL SERVICES\",\n                            \"is_active\": 1,\n                            \"is_blocked\": 0,\n                            \"is_deleted\": 0,\n                            \"rec_created_by_id\": 48,\n                            \"rec_updated_by_id\": null,\n                            \"created_at\": \"2021-11-30T20:23:22.000000Z\",\n                            \"updated_at\": \"2021-11-30T20:23:36.000000Z\"\n                        }\n                    }\n                },\n                {\n                    \"id\": 305,\n                    \"booking_id\": 90,\n                    \"subcategory_id\": 3,\n                    \"created_at\": \"2021-12-24T17:15:20.000000Z\",\n                    \"updated_at\": \"2021-12-24T17:15:20.000000Z\",\n                    \"subcategory\": {\n                        \"id\": 3,\n                        \"cat_id\": 1,\n                        \"sub_category_name\": \"Switch Board/Sockets\",\n                        \"image\": \"QBNIQx7tGWEjpIsi5AxJMGIBUmm1ND4RxRuKRot8.png\",\n                        \"description\": \"Switch Board/Sockets\",\n                        \"is_active\": 1,\n                        \"is_blocked\": 0,\n                        \"is_deleted\": 0,\n                        \"rec_created_by_id\": 48,\n                        \"rec_updated_by_id\": 169,\n                        \"created_at\": \"2021-12-01T11:29:30.000000Z\",\n                        \"updated_at\": \"2021-12-13T13:50:47.000000Z\",\n                        \"category\": {\n                            \"id\": 1,\n                            \"category_name\": \"ELECTRICAL SERVICES\",\n                            \"image\": \"lpxo2zBg3vYBBgUljxvgSUoHTLeroJRALIlD9bRm.png\",\n                            \"description\": \"ELECTRICAL SERVICES\",\n                            \"is_active\": 1,\n                            \"is_blocked\": 0,\n                            \"is_deleted\": 0,\n                            \"rec_created_by_id\": 48,\n                            \"rec_updated_by_id\": null,\n                            \"created_at\": \"2021-11-30T20:23:22.000000Z\",\n                            \"updated_at\": \"2021-11-30T20:23:36.000000Z\"\n                        }\n                    }\n                },\n                {\n                    \"id\": 306,\n                    \"booking_id\": 90,\n                    \"subcategory_id\": 4,\n                    \"created_at\": \"2021-12-24T17:15:20.000000Z\",\n                    \"updated_at\": \"2021-12-24T17:15:20.000000Z\",\n                    \"subcategory\": {\n                        \"id\": 4,\n                        \"cat_id\": 1,\n                        \"sub_category_name\": \"Lights\",\n                        \"image\": \"3YVIiIvRZyW8hXWomFTiOLxwSH1fPdInfrifflph.png\",\n                        \"description\": \"Lights\",\n                        \"is_active\": 1,\n                        \"is_blocked\": 0,\n                        \"is_deleted\": 0,\n                        \"rec_created_by_id\": 48,\n                        \"rec_updated_by_id\": 169,\n                        \"created_at\": \"2021-12-01T11:29:38.000000Z\",\n                        \"updated_at\": \"2021-12-02T14:39:11.000000Z\",\n                        \"category\": {\n                            \"id\": 1,\n                            \"category_name\": \"ELECTRICAL SERVICES\",\n                            \"image\": \"lpxo2zBg3vYBBgUljxvgSUoHTLeroJRALIlD9bRm.png\",\n                            \"description\": \"ELECTRICAL SERVICES\",\n                            \"is_active\": 1,\n                            \"is_blocked\": 0,\n                            \"is_deleted\": 0,\n                            \"rec_created_by_id\": 48,\n                            \"rec_updated_by_id\": null,\n                            \"created_at\": \"2021-11-30T20:23:22.000000Z\",\n                            \"updated_at\": \"2021-11-30T20:23:36.000000Z\"\n                        }\n                    }\n                }\n            ],\n            \"user\": {\n                \"id\": 232,\n                \"full_name\": \"abrar\",\n                \"first_name\": null,\n                \"last_name\": null,\n                \"user_name\": \"abrarbha1\",\n                \"phone\": \"03310403074\",\n                \"email\": \"abrarulhaq@inno8.net\",\n                \"email_verified_at\": null,\n                \"city\": \"Lahore\",\n                \"description\": \"askari 10\",\n                \"country\": \"pakistan\",\n                \"profile_picture\": null,\n                \"token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJmMTU5NTM1ZmZmOWI0ZDFjZjg1ZmZjYzNmY2ZmZjkzODM0M2E2MzU2MDdhOWJlY2ZkYWQ5ODU2NDdlZDQ5N2Q4OTZiOGM4MmM0YzlmOWY4YyIsImlhdCI6MTYzOTU3Njc5NiwibmJmIjoxNjM5NTc2Nzk2LCJleHAiOjE2NzExMTI3OTYsInN1YiI6IjIzMiIsInNjb3BlcyI6W119.UG_oHbw0E0prx8HsQPg_pGp_Ihkpf-0bO1biFltNePuLlmkI8GjP2DKAAUHZr9x4C00Gv3hKy-iXZS0FgqASSA\",\n                \"is_active\": 0,\n                \"is_blocked\": 0,\n                \"is_deleted\": 0,\n                \"rec_created_by_id\": 232,\n                \"rec_updated_by_id\": null,\n                \"created_at\": \"2021-12-15T18:58:57.000000Z\",\n                \"updated_at\": \"2021-12-15T19:02:52.000000Z\",\n                \"role_id\": \"2\",\n                \"team_id\": 0,\n                \"is_lead\": 0\n            },\n            \"orders\": {\n                \"id\": 72,\n                \"order_id\": \"0072\",\n                \"booking_id\": 90,\n                \"status_id\": 3,\n                \"config_id\": 6,\n                \"config_value\": \"16 %\",\n                \"is_cancelled\": 0,\n                \"rec_created_by_id\": 232,\n                \"rec_updated_by_id\": 185,\n                \"created_at\": \"2021-12-15T19:01:54.000000Z\",\n                \"updated_at\": \"2021-12-24T18:53:04.000000Z\",\n                \"comment\": null,\n                \"discount_id\": 8,\n                \"status\": {\n                    \"id\": 3,\n                    \"flags\": \"Completed\",\n                    \"rec_created_by_id\": null,\n                    \"rec_updated_by_id\": null,\n                    \"created_at\": null,\n                    \"updated_at\": null\n                },\n                \"configs\": {\n                    \"id\": 6,\n                    \"name\": \"GST\",\n                    \"unique_name\": \"tax\",\n                    \"value\": \"16\",\n                    \"is_active\": 1,\n                    \"rec_created_by_id\": 230,\n                    \"rec_updated_by_id\": 169,\n                    \"created_at\": \"2021-12-15T17:06:53.000000Z\",\n                    \"updated_at\": \"2021-12-15T17:09:11.000000Z\"\n                },\n                \"discount\": {\n                    \"id\": 8,\n                    \"name\": \"Discount 0\",\n                    \"unique_name\": \"discount\",\n                    \"value\": \"0\",\n                    \"is_active\": 1,\n                    \"rec_created_by_id\": 185,\n                    \"rec_updated_by_id\": 0,\n                    \"created_at\": \"2021-12-24T18:51:53.000000Z\",\n                    \"updated_at\": \"2021-12-24T18:51:53.000000Z\"\n                }\n            },\n            \"area\": {\n                \"id\": 1,\n                \"name\": \"Lahore\",\n                \"charges\": \"500\",\n                \"is_active\": 1,\n                \"is_deleted\": 0,\n                \"rec_created_by_id\": 48,\n                \"rec_updated_by_id\": null,\n                \"created_at\": \"2021-12-01T12:17:43.000000Z\",\n                \"updated_at\": \"2021-12-01T12:17:43.000000Z\"\n            },\n            \"bookingservices\": [\n                {\n                    \"id\": 37,\n                    \"booking_id\": 90,\n                    \"service_id\": 5,\n                    \"quantity\": 2,\n                    \"created_at\": null,\n                    \"updated_at\": null,\n                    \"service\": {\n                        \"id\": 5,\n                        \"subcategory_id\": 1,\n                        \"uom_id\": 6,\n                        \"name\": \"Wiring Extension Open Wall (Running Feet)\",\n                        \"charges\": \"22\",\n                        \"is_active\": 1,\n                        \"is_deleted\": 0,\n                        \"rec_created_by_id\": 48,\n                        \"rec_updated_by_id\": null,\n                        \"created_at\": \"2021-12-01T14:22:31.000000Z\",\n                        \"updated_at\": \"2021-12-01T14:22:31.000000Z\"\n                    }\n                }\n            ],\n            \"bookingtouser\": []\n        }\n    }"
+						}
+					]
+				},
+				{
+					"name": "Get Booking by User id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/get_all_bookings_by_user_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"get_all_bookings_by_user_id"
+							],
+							"query": [
+								{
+									"key": "user_id",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Bookings By Flags",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_bookings_by_flags",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_bookings_by_flags"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Service Booking",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_service_booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_service_booking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service Booking By Booking Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_service_booking_by_booking_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_service_booking_by_booking_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete service Booking By Ig",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delete_service_booking_by_id?id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_service_booking_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Is_read Flag",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_is_read_flag",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_is_read_flag"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Customer Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/cancel_customer_order",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cancel_customer_order"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Order & Invoice & Reporting (Admin Panel)",
+			"item": [
+				{
+					"name": "Get Reporting (Same as get all booking but with filters)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_reporting_details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_reporting_details"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order Configs (Use in invoice to add tax and discount)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "90",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update_order_configs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_order_configs"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "api/all_users",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiI4ZjRlOTQyYTVlYWZiZGYxNzI0MmU5NzI2MDVlODJlMTY2NjA2YmE5ZTRjODljMzgyNTkyM2Q1MDQyMTgxYWMwYWYzMTdkNjJlM2Q1NGEwYyIsImlhdCI6MTYzNDkwOTY2NywibmJmIjoxNjM0OTA5NjY3LCJleHAiOjE2NjY0NDU2NjcsInN1YiI6IjkiLCJzY29wZXMiOltdfQ.FoQYTxuNDzTMqllFZWS03M9NaLgn0jRAaJRWxctla2FvwtK02rhM4Whz0TYoXByqz78pwyGnMcsiVmONEfh3kg",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/all_users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"all_users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/get_user_by_id?id=2",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_user_by_id?id=2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_user_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/update_user_by_id?id=2&full_name=yasir bilal1111&phone=445566&password=pakistan",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiI4YTBjOTQyOTI5YWVlMGUwNGFlNjhjMzliMzA5ZWQzZTYwMGZjNjc1NDUyZjFjMTY4ZTU4ODBmZWJhODljYWY1NGYyNDhmOTU0NzM5NWRjYSIsImlhdCI6MTYzNDk4ODg5MCwibmJmIjoxNjM0OTg4ODkwLCJleHAiOjE2NjY1MjQ4OTAsInN1YiI6IjIyIiwic2NvcGVzIjpbXX0.bsUOs56sjJLgbijGSN_r997QhuripSV2sl23jJNotpjshHKtrmkiM_upPx0O0Q-YXBO1oL-ppvR474hrGGGMTA",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/update_user_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_user_by_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/delete_user_by_id?id=11",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/delete_user_by_id?id=11",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_user_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "11"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/un_delete_user_by_id?id=100",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/un_delete_user_by_id?id=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"un_delete_user_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "100"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/get_all_deleted_users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_all_deleted_users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_deleted_users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/update_password_by_user_id",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "password",
+									"value": "pakistan1",
+									"type": "text"
+								},
+								{
+									"key": "confirm_password",
+									"value": "pakistan1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update_password_by_user_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_password_by_user_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/upload_profile_picture",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "profile_picture",
+									"type": "file",
+									"src": "/home/devbatch/Pictures/Screenshot from 2021-10-01 16-04-17.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/upload_profile_picture",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"upload_profile_picture"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/delete_profile_picture",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/delete_profile_picture",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_profile_picture"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/change_password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "old_password",
+									"value": "pakistan2",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "pakistan",
+									"type": "text"
+								},
+								{
+									"key": "confirm_password",
+									"value": "pakistan",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/change_password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"change_password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by phoneno",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/get_user_by_phone?phone=03117621190",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_user_by_phone"
+							],
+							"query": [
+								{
+									"key": "phone",
+									"value": "03117621190"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User By Token",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/get_user_by_token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"get_user_by_token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Department",
+			"item": [
+				{
+					"name": "Create Department",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_department",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Department",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_department",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Department",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delete_department",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Department By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_department_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_department_by_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Departments",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "get_all_departments",
+							"host": [
+								"get_all_departments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Team",
+			"item": [
+				{
+					"name": "Create Team",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_team",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_team"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Team",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/edit_team",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"edit_team"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Department",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delete_team_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_team_by_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Teams",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_teams",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_teams"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_team_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_team_by_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team By Department",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_team_by_department_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_team_by_department_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Team members by Team Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_team_members_by_team_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_team_members_by_team_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team members by department id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_team_members_by_department_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_team_members_by_department_id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team lead by department id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_team_lead_by_department_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_team_lead_by_department_id"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "System Configuration",
+			"item": [
+				{
+					"name": "Create System Configuration",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "unique_name",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "value",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/create_system_configurations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_system_configurations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit System Configuration",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "name",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "unique_name",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "value",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "rec_created_by_id",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update_system_configurations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_system_configurations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get syste configuration By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_system_configuration_by_id?id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_system_configuration_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get System Configuration By Unique Name",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_system_configuration_by_unique_name?unique_name=tax&is_active=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_system_configuration_by_unique_name"
+							],
+							"query": [
+								{
+									"key": "unique_name",
+									"value": "tax"
+								},
+								{
+									"key": "is_active",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delete_system_configuration_by_id?id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_system_configuration_by_id"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All System Configuration",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_sytem_configurations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_sytem_configurations"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Module",
+			"item": [
+				{
+					"name": "Create Module",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/create_module",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_module"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Module",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/update_module",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update_module"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Module",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delete_module",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_module"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Modules",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_modules",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_modules"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Modules By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_module_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_module_by_id"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "role&permission",
+			"item": [
+				{
+					"name": "Create Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGIxOGVhZC04MmZlLTRmYjEtYmI1NC0xMTVkN2FjNWM1ZmYiLCJqdGkiOiJiNjI5YjFkZjViZWZjNTVlMGIyYTlkMWFhNTNiYWNkZDliM2Y0Y2Q2Y2IxNDBjMzljZjAwOWM1ZjU0ZTkzODIxMTRhOTk0ZDFlODhjODUzYiIsImlhdCI6MTYzNDk4MzY0NiwibmJmIjoxNjM0OTgzNjQ2LCJleHAiOjE2NjY1MTk2NDYsInN1YiI6IjE0Iiwic2NvcGVzIjpbXX0.PwkWPbosl_mPbOC5jq49txr2fd4SZjoa2sgoBBdsCzbx-Kas-amoqXthFl95gYKfN73h-p_2PJEBke6mswmqkQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "roles",
+									"value": "User",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/create_role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"create_role"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Roles",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_all_role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_all_role"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Role",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/delete_role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete_role"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Role Permission",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_role_permission",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_role_permission"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit Role",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/edit_role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"edit_role"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Role By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get_role_by_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get_role_by_id"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost/backend-live/public/api"
+		},
+		{
+			"key": "token",
+			"value": "auth_token"
+		},
+		{
+			"key": "live_url",
+			"value": "http://157.245.109.159/backend/api"
+		}
+	]
+}
